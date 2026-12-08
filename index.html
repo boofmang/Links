@@ -13,30 +13,40 @@
         <link rel="stylesheet" href="css.css">
     </head>
     <body>
-        <div class="barrier">
+        <div id="home-screen" class="home-screen">
             <h1> Link Word Game</h1>
-        <p id="feedback" aria-live="polite"></p>
-        <div class="grid">
-            <div id="gameboard">
-                <div class="game-box word-box" aria-label="Left word: couch">couch</div>
-                <div class="game-box input-box">
-                    <form id="word-form" class="word-form">
-                        <label for="user-word">Your word</label>
-                        <input id="user-word" name="user-word" type="text" placeholder="Enter a word">
-                        <button type="submit">Submit</button>
-                    </form>
+            <div class="help-container">
+                <button id="how-to-play-button" type="button" aria-expanded="false" aria-controls="how-to-play">How to play</button>
+                <div id="how-to-play" class="help-bubble" role="dialog" aria-labelledby="how-to-play-title" hidden>
+                    <button id="close-help-button" class="close-help-button" type="button" aria-label="Close how to play">×</button>
+                    <h2 id="how-to-play-title">How to play</h2>
+                    <p>Enter a word that links the top and bottom words, then press Enter before time runs out. Correct links earn up to 100 points, reduced by 15 every five seconds; incorrect guesses cost 5. If time runs out, the answer is revealed. Enter it to continue without earning points; timing out on the final link halves your score.</p>
                 </div>
-                <div class="game-box word-box" aria-label="Right word: salad">salad</div>
             </div>
-            <div id="timer" role="progressbar" aria-label="Time remaining" aria-valuemin="0" aria-valuemax="20" aria-valuenow="20">
-                <div id="timer-bar" aria-hidden="true"></div>
-            </div>
-            <p id="timer-message" role="status" hidden></p>
-            <p id="last-link" hidden>Last Link!</p>
-
+            <button id="play-now-button" type="button">Play now</button>
         </div>
 
-        </div>
+        <main id="game-screen" class="barrier" hidden>
+            <p id="feedback" aria-live="polite">make the link!</p>
+            <div class="grid">
+                <div id="gameboard" role="group" aria-label="Game board">
+                    <div class="game-box word-box left-word" aria-label="Left word: couch">couch</div>
+                    <div class="game-box input-box">
+                        <form id="word-form" class="word-form">
+                            <input id="user-word" name="user-word" type="text" aria-label="Make the link" disabled>
+                        </form>
+                        <span class="answer-reveal" aria-live="polite" hidden></span>
+                    </div>
+                    <div class="game-box word-box right-word" aria-label="Right word: salad">salad</div>
+                </div>
+                <p id="score-display" aria-live="polite">Score: 0</p>
+                <div id="timer" role="progressbar" aria-label="Time remaining" aria-valuemin="0" aria-valuemax="20" aria-valuenow="20" hidden>
+                    <div id="timer-bar" aria-hidden="true"></div>
+                </div>
+                <p id="timer-message" role="status" hidden></p>
+                <p id="last-link" hidden>Last Link!</p>
+            </div>
+        </main>
         <!--[if lt IE 7]>
             <p class="browsehappy">You are using an <strong>outdated</strong> browser. Please <a href="#">upgrade your browser</a> to improve your experience.</p>
         <![endif]-->
